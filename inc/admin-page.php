@@ -348,7 +348,7 @@ function yai_config_page() {
     echo '<div class="yai-footer">';
     echo '<div class="plugin-footer-top">';
     echo '<span>';
-    echo '<a href="https://yourls.gioxx.org/plugins/alternative-index" target="_blank" rel="noopener noreferrer">&#127760; YOURLS Alternative Index</a>';
+    echo '<a href="https://yourls.gxware.org/plugins/alternative-index" target="_blank" rel="noopener noreferrer">&#127760; YOURLS Alternative Index</a>';
     echo ' &nbsp;&middot;&nbsp; ';
     echo '<a href="' . YAI_GITHUB_REPO_URL . '" target="_blank" rel="noopener noreferrer"><img src="https://github.githubassets.com/favicons/favicon.png" class="github-icon" alt="GitHub">GitHub</a>';
     echo '</span>';

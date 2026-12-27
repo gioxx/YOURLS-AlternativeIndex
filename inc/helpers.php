@@ -1,18 +1,38 @@
 <?php
 
 function yai_remote_get( $url ) {
+    if ( !yai_is_safe_http_url( $url, true ) ) return null;
     $ch = curl_init();
     curl_setopt_array( $ch, [
         CURLOPT_URL            => $url,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_USERAGENT      => 'YOURLS-AlternativeIndex/' . YAI_VERSION,
+        CURLOPT_CONNECTTIMEOUT => 5,
         CURLOPT_TIMEOUT        => 5,
+        CURLOPT_PROTOCOLS      => CURLPROTO_HTTPS,
+        CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTPS,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
     ] );
     $response  = curl_exec( $ch );
     $http_code = curl_getinfo( $ch, CURLINFO_HTTP_CODE );
     curl_close( $ch );
     if ( $http_code !== 200 || $response === false ) return null;
     return json_decode( $response, true );
+}
+
+function yai_is_safe_http_url( $url, $https_only = false ) {
+    if ( !is_string( $url ) || $url === '' ) return false;
+    if ( filter_var( $url, FILTER_VALIDATE_URL ) === false ) return false;
+    $scheme = strtolower( (string) parse_url( $url, PHP_URL_SCHEME ) );
+    return $https_only ? ( $scheme === 'https' ) : in_array( $scheme, [ 'http', 'https' ], true );
+}
+
+function yai_sanitize_css( $css ) {
+    $css = (string) $css;
+    // Prevent breaking out of <style> tag (Stored XSS).
+    $css = preg_replace( '#</?\s*style\b[^>]*>#i', '', $css );
+    return str_ireplace( '</style', '', $css );
 }
 
 function yai_sanitize_text_field( $str ) {
@@ -85,6 +105,14 @@ function yai_handle_upload( $field = 'yai_avatar_upload', $max_size = 2097152 ) 
         if ( !mkdir( YAI_UPLOAD_DIR, 0755, true ) ) {
             return 'ERR:could not create uploads directory — check folder permissions on ' . YAI_UPLOAD_DIR;
         }
+    }
+    $htaccess_guard = YAI_UPLOAD_DIR . '/.htaccess';
+    if ( !file_exists( $htaccess_guard ) ) {
+        @file_put_contents( $htaccess_guard, "Options -ExecCGI -Indexes\n<FilesMatch \"\\.(php[0-9]?|phtml|phar|pl|py|cgi|sh)$\">\nRequire all denied\n</FilesMatch>\n" );
+    }
+    $index_guard = YAI_UPLOAD_DIR . '/index.html';
+    if ( !file_exists( $index_guard ) ) {
+        @file_put_contents( $index_guard, '' );
     }
     if ( !is_writable( YAI_UPLOAD_DIR ) ) {
         return 'ERR:uploads directory is not writable — check folder permissions on ' . YAI_UPLOAD_DIR;

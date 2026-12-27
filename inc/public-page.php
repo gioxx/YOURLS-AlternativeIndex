@@ -47,7 +47,7 @@ function yai_serve_page() {
     } else {
         $effective_bg_image = '';
     }
-    $safe_bg_image = filter_var( $effective_bg_image, FILTER_VALIDATE_URL ) ? $effective_bg_image : '';
+    $safe_bg_image = yai_is_safe_http_url( $effective_bg_image ) ? $effective_bg_image : '';
 
     if ( $avatar_mode === 'none' ) {
         $effective_avatar = '';
@@ -66,7 +66,7 @@ function yai_serve_page() {
     $safe_name    = htmlspecialchars( $name,       ENT_QUOTES, 'UTF-8' );
     $safe_tagline = htmlspecialchars( $tagline,    ENT_QUOTES, 'UTF-8' );
     $safe_title   = htmlspecialchars( $page_title, ENT_QUOTES, 'UTF-8' );
-    $safe_avatar  = filter_var( $effective_avatar, FILTER_VALIDATE_URL ) ? htmlspecialchars( $effective_avatar, ENT_QUOTES ) : '';
+    $safe_avatar  = yai_is_safe_http_url( $effective_avatar ) ? htmlspecialchars( $effective_avatar, ENT_QUOTES, 'UTF-8' ) : '';
 
     header( 'Content-Type: text/html; charset=UTF-8' );
     echo '<!DOCTYPE html><html lang="en"><head>';
@@ -75,7 +75,7 @@ function yai_serve_page() {
     echo '<title>' . $safe_title . '</title>';
     echo '<style>';
     yai_print_page_style( $bg_color, $accent_color, $text_color, $safe_bg_image, $card_transparency );
-    if ( $custom_css ) echo $custom_css;
+    if ( $custom_css ) echo yai_sanitize_css( $custom_css );
     echo '</style></head><body><div class="yai-page"><div class="yai-card">';
 
     if ( $safe_avatar ) {
@@ -98,8 +98,8 @@ function yai_serve_page() {
                 if ( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) continue;
                 $url = htmlspecialchars( 'mailto:' . $email, ENT_QUOTES );
             } else {
-                if ( !filter_var( $raw_url, FILTER_VALIDATE_URL ) ) continue;
-                $url = htmlspecialchars( $raw_url, ENT_QUOTES );
+                if ( !yai_is_safe_http_url( $raw_url ) ) continue;
+                $url = htmlspecialchars( $raw_url, ENT_QUOTES, 'UTF-8' );
             }
             $label  = htmlspecialchars( ucwords( str_replace( [ '-', '_' ], ' ', $platform ) ), ENT_QUOTES );
             $target = ( $platform === 'email' ) ? '' : ' target="_blank" rel="noopener noreferrer"';
@@ -114,10 +114,10 @@ function yai_serve_page() {
         echo '<div class="yai-links">';
         foreach ( $featured_links as $fl ) {
             if ( empty( $fl['title'] ) || empty( $fl['url'] ) ) continue;
-            if ( !filter_var( $fl['url'], FILTER_VALIDATE_URL ) ) continue;
-            $emoji  = !empty( $fl['emoji'] ) ? '<span class="yai-link-emoji">' . htmlspecialchars( $fl['emoji'], ENT_QUOTES ) . '</span>' : '';
-            $ftitle = htmlspecialchars( $fl['title'], ENT_QUOTES );
-            $furl   = htmlspecialchars( $fl['url'], ENT_QUOTES );
+            if ( !yai_is_safe_http_url( $fl['url'] ) ) continue;
+            $emoji  = !empty( $fl['emoji'] ) ? '<span class="yai-link-emoji">' . htmlspecialchars( $fl['emoji'], ENT_QUOTES, 'UTF-8' ) . '</span>' : '';
+            $ftitle = htmlspecialchars( $fl['title'], ENT_QUOTES, 'UTF-8' );
+            $furl   = htmlspecialchars( $fl['url'], ENT_QUOTES, 'UTF-8' );
             echo '<a href="' . $furl . '" class="yai-link" target="_blank" rel="noopener noreferrer">' . $emoji . '<span>' . $ftitle . '</span></a>';
         }
         echo '</div>';
@@ -198,6 +198,6 @@ function yai_get_social_svg( $platform ) {
 
     if ( isset( $icons[ $platform ] ) ) return $icons[ $platform ];
 
-    $letter = strtoupper( substr( $platform, 0, 1 ) );
+    $letter = htmlspecialchars( strtoupper( substr( $platform, 0, 1 ) ), ENT_QUOTES, 'UTF-8' );
     return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor" opacity=".2"/><text x="12" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">' . $letter . '</text></svg>';
 }

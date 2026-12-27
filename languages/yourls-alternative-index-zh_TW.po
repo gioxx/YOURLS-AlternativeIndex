@@ -1,0 +1,298 @@
+# YOURLS Alternative Index — Traditional Chinese (zh_TW) Translation
+# Copyright (C) 2025 Gioxx
+# This file is distributed under the MIT License.
+# https://github.com/gioxx/YOURLS-AlternativeIndex
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: YOURLS Alternative Index 1.0.4\n"
+"Report-Msgid-Bugs-To: https://github.com/gioxx/YOURLS-AlternativeIndex/issues\n"
+"POT-Creation-Date: 2026-06-05 00:00+0000\n"
+"PO-Revision-Date: 2026-12-27 21:52+0800\n"
+"Last-Translator: ystartgo\n"
+"Language-Team: Traditional Chinese\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: yourls-alternative-index\n"
+
+#: inc/admin-page.php
+msgid "Alternative Index"
+msgstr "替代首頁（Alternative Index）"
+
+#: inc/update-check.php
+msgid "New version available: %s!"
+msgstr "有新版本可用：%s！"
+
+#: inc/update-check.php
+msgid "View details on GitHub"
+msgstr "在 GitHub 上檢視詳細資訊"
+
+#: inc/admin-page.php
+msgid "Settings reset to default."
+msgstr "設定已重設為預設值。"
+
+#: inc/admin-page.php
+msgid "Legacy .htaccess rule removed."
+msgstr "已移除舊版 .htaccess 規則。"
+
+#: inc/admin-page.php
+msgid "Update Available"
+msgstr "有可用更新"
+
+#: inc/admin-page.php
+msgid "Version: %s"
+msgstr "版本：%s"
+
+#: inc/admin-page.php
+msgid "Plugin Status"
+msgstr "外掛狀態"
+
+#: inc/admin-page.php
+msgid "Enable Alternative Index page"
+msgstr "啟用 Alternative Index 首頁"
+
+#: inc/admin-page.php
+msgid "When enabled, visitors to the YOURLS root URL will see the profile page below instead of a 403 error."
+msgstr "啟用後，造訪 YOURLS 根網址（/）的訪客將看到下方的個人檔案頁面，而非 403 錯誤。"
+
+#: inc/admin-page.php
+msgid "index.php managed"
+msgstr "已由外掛管理 index.php"
+
+#: inc/admin-page.php
+msgid "the root URL loads through YOURLS correctly. Save with the toggle OFF to restore the original."
+msgstr "根網址已正確透過 YOURLS 載入。若要還原原始狀態，請關閉開關後儲存設定。"
+
+#: inc/admin-page.php
+msgid "index.php not yet patched"
+msgstr "index.php 尚未修補"
+
+#: inc/admin-page.php
+msgid "save settings once to apply the fix automatically."
+msgstr "請儲存一次設定以自動套用修復。"
+
+#: inc/admin-page.php
+msgid "%s is not writable by PHP. Create or replace it manually with:"
+msgstr "PHP 無法寫入 %s，請手動建立或替換為以下內容："
+
+#: inc/admin-page.php
+msgid "The %s rewrite rule from an earlier version is still present. It is now redundant"
+msgstr "舊版本的 %s 改寫規則仍然存在，目前已不再需要"
+
+#: inc/admin-page.php
+msgid "Remove it"
+msgstr "移除規則"
+
+#: inc/admin-page.php
+msgid "Profile"
+msgstr "個人檔案"
+
+#: inc/admin-page.php
+msgid "Display Name"
+msgstr "顯示名稱"
+
+#: inc/admin-page.php
+msgid "Tagline / Bio"
+msgstr "標語／簡介"
+
+#: inc/admin-page.php
+msgid "Short description shown below your name."
+msgstr "顯示於名稱下方的簡短說明。"
+
+#: inc/admin-page.php
+msgid "Avatar"
+msgstr "頭像"
+
+#: inc/admin-page.php
+msgid "External URL"
+msgstr "外部網址"
+
+#: inc/admin-page.php
+msgid "Upload image"
+msgstr "上傳圖片"
+
+#: inc/admin-page.php
+msgid "No avatar"
+msgstr "不使用頭像"
+
+#: inc/admin-page.php
+msgid "Direct link to your profile picture (square images work best)."
+msgstr "個人頭像圖片的直連網址（建議使用正方形圖片）。"
+
+#: inc/admin-page.php
+msgid "Enter your email address to use your %s profile picture."
+msgstr "輸入您的電子郵件地址以使用 %s 頭像。"
+
+#: inc/admin-page.php
+msgid "Upload a JPG, PNG, GIF, or WebP image (max 2 MB). Square images work best."
+msgstr "上傳 JPG、PNG、GIF 或 WebP 圖片（最大 2 MB，建議使用正方形圖片）。"
+
+#: inc/admin-page.php
+msgid "No avatar will be shown on the profile page."
+msgstr "個人檔案頁面將不顯示頭像。"
+
+#: inc/admin-page.php
+msgid "Appearance"
+msgstr "外觀設定"
+
+#: inc/admin-page.php
+msgid "Browser Tab Title"
+msgstr "瀏覽器分頁標題"
+
+#: inc/admin-page.php
+msgid "Defaults to your display name if left empty."
+msgstr "若留空，預設會使用顯示名稱。"
+
+#: inc/admin-page.php
+msgid "Background Color"
+msgstr "背景顏色"
+
+#: inc/admin-page.php
+msgid "Page background."
+msgstr "頁面背景。"
+
+#: inc/admin-page.php
+msgid "Accent Color"
+msgstr "強調顏色"
+
+#: inc/admin-page.php
+msgid "Buttons &amp; icon hover."
+msgstr "按鈕與圖示懸停效果。"
+
+#: inc/admin-page.php
+msgid "Text Color"
+msgstr "文字顏色"
+
+#: inc/admin-page.php
+msgid "All text on the page."
+msgstr "頁面上的所有文字。"
+
+#: inc/admin-page.php
+msgid "Background Image"
+msgstr "背景圖片"
+
+#: inc/admin-page.php
+msgid "When set, a frosted-glass effect is applied to the profile card for a polished look."
+msgstr "設定後，個人檔案卡片會自動套用毛玻璃質感效果。"
+
+#: inc/admin-page.php
+msgid "None"
+msgstr "無"
+
+#: inc/admin-page.php
+msgid "No background image — the background color above will be used."
+msgstr "不使用背景圖片 — 將改用上方的背景顏色。"
+
+#: inc/admin-page.php
+msgid "Direct link to the background image. Wide landscape photos work best (e.g. Unsplash)."
+msgstr "背景圖片的直連網址（建議使用橫式寬圖，例如 Unsplash）。"
+
+#: inc/admin-page.php
+msgid "Upload a JPG, PNG, GIF, or WebP image (max 5 MB). Wide landscape photos work best."
+msgstr "上傳 JPG、PNG、GIF 或 WebP 圖片（最大 5 MB，建議使用橫式寬圖）。"
+
+#: inc/admin-page.php
+msgid "Info Box Transparency (%)"
+msgstr "資訊框透明度（%）"
+
+#: inc/admin-page.php
+msgid "Used only when a background image is active. 0 keeps the current frosted look, 100 removes the glass effect and makes the box fully transparent."
+msgstr "僅在使用背景圖片時生效。0 保留毛玻璃效果，100 則移除毛玻璃並讓框體完全透明。"
+
+#: inc/admin-page.php
+msgid "Social Links"
+msgstr "社群連結"
+
+#: inc/admin-page.php
+msgid "Social icons shown in a row below your tagline."
+msgstr "顯示於簡介下方一排的社群圖示。"
+
+#: inc/admin-page.php
+msgid "Platform"
+msgstr "平台"
+
+#: inc/admin-page.php
+msgid "+ Add Social Link"
+msgstr "+ 新增社群連結"
+
+#: inc/admin-page.php
+msgid "Featured Links"
+msgstr "精選連結"
+
+#: inc/admin-page.php
+msgid "Full-width link buttons shown below the social icons."
+msgstr "顯示於社群圖示下方的全寬連結按鈕。"
+
+#: inc/admin-page.php
+msgid "Emoji"
+msgstr "表情符號"
+
+#: inc/admin-page.php
+msgid "Title"
+msgstr "標題"
+
+#: inc/admin-page.php
+msgid "+ Add Featured Link"
+msgstr "+ 新增精選連結"
+
+#: inc/admin-page.php
+msgid "Advanced"
+msgstr "進階設定"
+
+#: inc/admin-page.php
+msgid "Custom CSS"
+msgstr "自訂 CSS"
+
+#: inc/admin-page.php
+msgid "Added inside a &lt;style&gt; tag on the public page. Target %s, %s, etc."
+msgstr "將加入於公開頁面的 &lt;style&gt; 標籤內，可選取 %s、%s 等元素。"
+
+#: inc/admin-page.php
+msgid "Show &ldquo;Powered by YOURLS Alternative Index&rdquo; footer link"
+msgstr "在頁尾顯示「Powered by YOURLS Alternative Index」連結"
+
+#: inc/admin-page.php
+msgid "Save Settings"
+msgstr "儲存設定"
+
+#: inc/admin-page.php
+msgid "Reset all settings to default?"
+msgstr "確定要將所有設定重設為預設值嗎？"
+
+#: inc/admin-page.php
+msgid "Reset to Default"
+msgstr "重設為預設值"
+
+#: inc/admin-page.php
+msgid "Preview Page"
+msgstr "預覽頁面"
+
+#: inc/admin-page.php
+msgid "Back to top"
+msgstr "返回頂部"
+
+#: inc/admin-page.php
+msgid "Settings saved successfully!"
+msgstr "設定已成功儲存！"
+
+#: inc/admin-page.php
+msgid "Avatar URL is not a valid URL."
+msgstr "頭像網址不是有效的 URL。"
+
+#: inc/admin-page.php
+msgid "Gravatar email is not a valid email address."
+msgstr "Gravatar 電子郵件不是有效的格式。"
+
+#: inc/admin-page.php
+msgid "Avatar upload failed: %s"
+msgstr "頭像上傳失敗：%s"
+
+#: inc/admin-page.php
+msgid "Background image URL is not a valid URL."
+msgstr "背景圖片網址不是有效的 URL。"
+
+#: inc/admin-page.php
+msgid "Background image upload failed: %s"
+msgstr "背景圖片上傳失敗：%s"

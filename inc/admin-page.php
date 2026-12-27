@@ -101,7 +101,7 @@ function yai_config_page() {
     echo '</div>';
 
     foreach ( $messages as $msg ) {
-        echo '<div class="notice notice-' . $msg['type'] . '"><p>' . $msg['text'] . '</p></div>';
+        echo '<div class="notice notice-' . htmlspecialchars( $msg['type'], ENT_QUOTES, 'UTF-8' ) . '"><p>' . htmlspecialchars( $msg['text'], ENT_QUOTES, 'UTF-8' ) . '</p></div>';
     }
 
     echo '<form method="post" enctype="multipart/form-data" class="yai-form" id="yai-form">';
@@ -389,7 +389,7 @@ function yai_save_settings() {
 
     if ( $avatar_mode === 'url' ) {
         $avatar = trim( $_POST['yai_avatar_url'] ?? '' );
-        if ( $avatar && !filter_var( $avatar, FILTER_VALIDATE_URL ) ) {
+        if ( $avatar && !yai_is_safe_http_url( $avatar ) ) {
             return [ 'success' => false, 'text' => yourls__( 'Avatar URL is not a valid URL.', 'yourls-alternative-index' ) ];
         }
         yourls_update_option( 'yai_avatar_url', $avatar );
@@ -418,7 +418,7 @@ function yai_save_settings() {
 
     if ( $bg_image_mode === 'url' ) {
         $bg_img = trim( $_POST['yai_bg_image_url'] ?? '' );
-        if ( $bg_img && !filter_var( $bg_img, FILTER_VALIDATE_URL ) ) {
+        if ( $bg_img && !yai_is_safe_http_url( $bg_img ) ) {
             return [ 'success' => false, 'text' => yourls__( 'Background image URL is not a valid URL.', 'yourls-alternative-index' ) ];
         }
         yourls_update_option( 'yai_bg_image_url', $bg_img );
@@ -458,7 +458,7 @@ function yai_save_settings() {
             $url = 'mailto:' . strtolower( $email );
         } else {
             if ( !preg_match( '#^https?://#i', $url ) ) $url = 'https://' . $url;
-            if ( !filter_var( $url, FILTER_VALIDATE_URL ) ) return null;
+            if ( !yai_is_safe_http_url( $url ) ) return null;
         }
         return [ 'platform' => yai_sanitize_text_field( $platform ), 'url' => $url ];
     }, $social ) ) );
@@ -471,7 +471,7 @@ function yai_save_settings() {
         if ( empty( $item['title'] ) || empty( $item['url'] ) ) return null;
         $url = trim( $item['url'] );
         if ( !preg_match( '#^https?://#i', $url ) ) $url = 'https://' . $url;
-        if ( !filter_var( $url, FILTER_VALIDATE_URL ) ) return null;
+        if ( !yai_is_safe_http_url( $url ) ) return null;
         return [
             'emoji' => mb_substr( trim( $item['emoji'] ?? '' ), 0, 4 ),
             'title' => yai_sanitize_text_field( $item['title'] ),
@@ -480,7 +480,7 @@ function yai_save_settings() {
     }, $links ) ) );
     yourls_update_option( 'yai_featured_links', json_encode( $links ) );
 
-    yourls_update_option( 'yai_custom_css',      $_POST['yai_custom_css'] ?? '' );
+    yourls_update_option( 'yai_custom_css',      yai_sanitize_css( $_POST['yai_custom_css'] ?? '' ) );
     yourls_update_option( 'yai_show_powered_by', isset( $_POST['yai_show_powered_by'] ) ? 1 : 0 );
 
     return [ 'success' => true, 'text' => yourls__( 'Settings saved successfully!', 'yourls-alternative-index' ) ];
